@@ -459,6 +459,8 @@ def _determine_disabled_language_servers() -> list[LanguageServerId]:
         result.append(LanguageServerId.LEAN4)
     if _sh.which("crystalline") is None:
         result.append(LanguageServerId.CRYSTAL)
+    if _sh.which("nu") is None:  # nushell LSP is built into the `nu` binary (`nu --lsp`)
+        result.append(LanguageServerId.NUSHELL)
     if _sh.which("julia") is None:  # LanguageServer.jl is auto-installed by the LS when julia is present
         result.append(LanguageServerId.JULIA)
     if _sh.which("nixd") is None:

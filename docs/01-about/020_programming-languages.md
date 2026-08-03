@@ -117,6 +117,8 @@ Some languages require additional installations or setup steps, as noted.
   supports document symbols, workspace symbols, references, and go-to-definition for aliases, events, menus, dialogs, and CTCP handlers in `.mrc` files)
 * **Nix**  
   (requires nixd installation)
+* **Nushell**  
+  (requires the `nu` binary on PATH; the language server is built into nushell and is launched via `nu --lsp`, so no separate installation is needed. Note: go-to-definition does not resolve calls made from inside a closure block, though find-references still reports them)
 * **OCaml**
   (requires opam and ocaml-lsp-server to be installed manually; see the [OCaml Setup Guide](../03-special-guides/ocaml_setup_guide_for_serena.md))
 * **Pascal**  

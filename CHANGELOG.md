@@ -23,6 +23,8 @@ Status of the `main` branch. Changes prior to the next official version change w
   - `get_current_config`: Result now includes language server status #1782
 
 * Language Servers: 
+  - Add Nushell language server support (language `nushell`, `.nu` files); uses the LSP built into the
+    `nu` binary via `nu --lsp`, so no separate installation is required beyond having `nu` on PATH
   - Allow language server priorities to be configured in `serena_config.yml` (for auto-detection during 
     project creation) 
   - Add `python_basedpyright` as an alternative Python language server

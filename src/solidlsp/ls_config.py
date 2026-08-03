@@ -112,6 +112,7 @@ class LanguageServerId(str, Enum):
     TERRAFORM = "terraform"
     SWIFT = "swift"
     BASH = "bash"
+    NUSHELL = "nushell"
     CRYSTAL = "crystal"
     CUE = "cue"
     ZIG = "zig"
@@ -473,6 +474,8 @@ class LanguageServerId(str, Enum):
                 return FilenameMatcher(".swift")
             case self.BASH:
                 return FilenameMatcher(".sh", ".bash")
+            case self.NUSHELL:
+                return FilenameMatcher(".nu")
             case self.CRYSTAL:
                 return FilenameMatcher(".cr")
             case self.CUE:
@@ -713,6 +716,10 @@ class LanguageServerId(str, Enum):
                 from solidlsp.language_servers.bash_language_server import BashLanguageServer
 
                 return BashLanguageServer
+            case self.NUSHELL:
+                from solidlsp.language_servers.nushell_language_server import NushellLanguageServer
+
+                return NushellLanguageServer
             case self.CRYSTAL:
                 from solidlsp.language_servers.crystal_language_server import CrystalLanguageServer
 
